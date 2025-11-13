@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Monitor IoT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Painel do Monitor IoT</h1>
+        </header>
+
+        <section class="sensor-cards">
+            <div class="card" id="card-temperatura">
+                <div class="card-icon"><i class="fas fa-thermometer-half"></i></div>
+                <div class="card-content">
+                    <p class="card-title">Temperatura</p>
+                    <p class="card-value" id="temperatura-value">N/A</p>
+                </div>
+            </div>
+            <div class="card" id="card-umidade">
+                <div class="card-icon"><i class="fas fa-tint"></i></div>
+                <div class="card-content">
+                    <p class="card-title">Umidade</p>
+                    <p class="card-value" id="umidade-value">N/A</p>
+                </div>
+            </div>
+            <div class="card" id="card-pressao">
+                <div class="card-icon"><i class="fas fa-wind"></i></div>
+                <div class="card-content">
+                    <p class="card-title">Pressão</p>
+                    <p class="card-value" id="pressao-value">N/A</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="anomaly-log">
+            <h2>Registro de Anomalias</h2>
+            <p class="subtitle">Um registro de anomalias recentes nos dados dos sensores.</p>
+            <div class="table-container">
+                <table id="anomaly-table"> <thead>
+                        <tr>
+                            <th>Hora</th>
+                            <th>Sensor (ID)</th>
+                            <th>Tipo</th>
+                            <th>Valor (hPa/°C/%)</th>
+                            <th>Mensagem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+                <p id="no-anomaly-message" class="no-data-message">Nenhuma anomalia detectada ainda.</p>
+            </div>
+        </section>
+
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

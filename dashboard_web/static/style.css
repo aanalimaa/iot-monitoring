@@ -1,0 +1,157 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-header h1 {
+    text-align: center;
+    color: #4CAF50; /* Verde vibrante */
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    font-weight: 600;
+}
+
+/*
+ * CARDS DE SENSOR (Estilo Original)
+ */
+.sensor-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background-color: #fce4ec; /* Rosa claro */
+    border-radius: 10px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    font-size: 2.5em;
+    color: #e91e63; /* Rosa escuro */
+    margin-right: 20px;
+    width: 50px;
+    text-align: center;
+}
+
+.card-content {
+    flex-grow: 1;
+}
+
+.card-title {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.card-value {
+    font-size: 2.2em;
+    font-weight: 600;
+    color: #333;
+}
+
+/*
+ * TABELA DE ANOMALIAS (Estilo Original)
+ */
+.anomaly-log h2 {
+    color: #4CAF50; /* Verde */
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.anomaly-log .subtitle {
+    color: #777;
+    margin-bottom: 25px;
+    font-size: 0.95em;
+}
+
+.table-container {
+    background-color: #fce4ec; /* Rosa claro */
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+#anomaly-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+#anomaly-table thead th {
+    background-color: #f06292; /* Rosa médio */
+    color: #fff;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid #e91e63;
+}
+
+#anomaly-table tbody td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #f8bbd0; /* Rosa mais claro */
+    color: #555;
+    vertical-align: top;
+}
+
+#anomaly-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#anomaly-table tbody tr:hover {
+    background-color: #f8bbd0; /* Rosa claro hover */
+}
+
+/* Destaque para linhas de anomalia */
+.anomaly-row {
+    font-weight: 600;
+}
+
+.no-data-message {
+    text-align: center;
+    color: #888;
+    padding: 40px;
+    font-style: italic;
+    background-color: #fce4ec;
+}
+
+/* (Regras de responsividade) */
+@media (max-width: 768px) {
+    .dashboard-container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+    .dashboard-header h1 {
+        font-size: 2em;
+    }
+    #anomaly-table thead th,
+    #anomaly-table tbody td {
+        padding: 10px;
+        font-size: 0.9em;
+    }
+}

@@ -1,0 +1,9 @@
+paho-mqtt
+numpy
+paho-mqtt
+numpy
+Flask
+Flask-SocketIO
+python-engineio
+python-socketio
+eventlet # Para compatibilidade com SocketIO
