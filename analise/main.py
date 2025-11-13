@@ -16,7 +16,7 @@ import config
 logger = config.logging.getLogger("AnaliseDados")
 
 # --- Lógica de Análise ---
-def detectar_anomalia(tipo: str, valor: float) -> (bool, str):
+def detectar_anomalia(tipo: str, valor: float) -> tuple[bool, str]:
     """
     Verifica se um valor está fora dos limites definidos em config.py.
     """
